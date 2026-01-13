@@ -14,7 +14,7 @@ import java.io.*;
  * 
  * @author Your Name
  */
-public class Exercise17_03 {
+public class exercise3_starter{
     
     public static void main(String[] args) throws IOException {
         
@@ -22,24 +22,31 @@ public class Exercise17_03 {
         int count = 0;
         
         // STEP 1: Read existing count if file exists
-        // TODO: Check if file exists using file.exists()
+        // Check if file exists using file.exists()
+
+        boolean fileExists = file.exists();
         
         
-        // TODO: If file exists, open DataInputStream and read the count
+        // If file exists, open DataInputStream and read the count
+        if (fileExists){
+            DataInputStream dataReader = new DataInputStream(new FileInputStream(file));
+            count = dataReader.readInt();
+            dataReader.close();
+        }
         
-        
-        // TODO: Close the input stream (or use try-with-resources)
-        
+        // Close the input stream (or use try-with-resources
         
         // STEP 2: Increment the count
-        // TODO: Add 1 to count
+        // Add 1 to count
+        count++;
         
         
         // STEP 3: Write updated count back to file
-        // TODO: Create DataOutputStream for the file
-        
+        // Create DataOutputStream for the file
+        DataOutputStream dataWriter = new DataOutputStream(new FileOutputStream("Exercise17_03.dat"));
         
         // TODO: Write the updated count
+        dataWriter.writeInt(count);
         
         
         // TODO: Close the output stream (or use try-with-resources)
