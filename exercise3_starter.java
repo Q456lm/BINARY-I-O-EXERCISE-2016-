@@ -12,7 +12,7 @@ import java.io.*;
  *   2. Increment the count
  *   3. Write updated count back to file
  * 
- * @author Your Name
+ * @author Quint Bunting
  */
 public class exercise3_starter{
     
